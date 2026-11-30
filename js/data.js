@@ -3,6 +3,7 @@
  * Mirrors the "Catalog" and "Delivery zones" tabs of the planning sheet.
  * Prices are indicative (2023 survey or estimates): replace them with 2026 supplier prices.
  * Loaded as a plain script (not fetched) so the demo also works when index.html is opened from disk.
+ * server.js reads this same file. Interface text lives in js/text.js.
  */
 window.SIQ_DATA = {
   currency: { ar: 'ر.س', en: 'SAR' },
@@ -74,94 +75,5 @@ window.SIQ_DATA = {
   cities: {
     jeddah: { ar: 'جدة', en: 'Jeddah' },
     makkah: { ar: 'مكة المكرمة', en: 'Makkah' }
-  }
-};
-
-window.SIQ_TEXT = {
-  ar: {
-    dir: 'rtl', lang: 'ar', switchTo: 'English',
-    demoNote: 'نسخة تجريبية: الأسعار تقديرية ولا يتم تنفيذ أي دفع حقيقي.',
-    deliverTo: 'التوصيل إلى', change: 'تغيير', chooseDistrict: 'اختر حيّك',
-    search: 'ابحث عن ماركة أو حجم', searchLabel: 'ابحث في المتجر',
-    home: 'الرئيسية', categories: 'الأقسام', cart: 'السلة', account: 'طلباتي', ops: 'التشغيل',
-    bestSellers: 'الأكثر طلبًا', seeAll: 'عرض الكل', allProducts: 'كل المنتجات',
-    add: 'أضف', added: 'أُضيف إلى السلة', addToCart: 'أضف إلى السلة', inclVat: 'شامل الضريبة',
-    heroLaunchBadge: 'عرض الانطلاق', heroLaunchTitle: '20 كرتون + 5 مجانًا', heroLaunchText: 'مياه مانا 330 مل · 25 كرتون بسعر 20', heroLaunchCta: 'اطلب العرض',
-    heroMosqueBadge: 'سقيا', heroMosqueTitle: 'اسقِ مسجد حيّك', heroMosqueText: '10 كراتين 200 مل تصل للمسجد الذي تختاره، مع صورة عند التسليم.', heroMosqueCta: 'اختر المسجد',
-    heroSubBadge: 'اشتراك شهري · وفّر 5%', heroSubTitle: 'ماء بيتك يوصل كل شهر', heroSubText: 'أوقفه أو عدّله متى شئت.', heroSubCta: 'اشترك الآن',
-    trustSameDay: 'توصيل نفس اليوم قبل 2 ظهرًا', trustFloors: 'حتى باب الشقة، أي دور', trustPay: 'مدى · Apple Pay · فيزا',
-    coverageNow: 'نخدم الآن في جدة:', coverageSoon: 'ومكة المكرمة قريبًا',
-    chooseQty: 'اختر الكمية', oneCarton: 'كرتون واحد', fiveCartons: '5 كراتين', tenPlusOne: '10 كراتين + 1 مجانًا',
-    noteFee: 'رسوم توصيل 10 ر.س', noteFree: 'توصيل مجاني', noteBest: 'الأوفر للعائلة',
-    buyOnce: 'شراء مرة واحدة', subscribe: 'اشتراك شهري −5%',
-    deliveryToday: 'يصلك اليوم إذا طلبت قبل 2 ظهرًا، وإلا غدًا في الموعد الذي تختاره.',
-    deliveryFreeRule: 'التوصيل مجاني من 5 كراتين، و10 ر.س لأقل من ذلك.',
-    deliveryFloors: 'نحمل الكراتين حتى باب الشقة، أي دور.',
-    total: 'الإجمالي', cartons: 'كرتون', perMonth: '/ شهر', monthly: 'يتجدد شهريًا',
-    emptyCart: 'سلتك فارغة', emptyCartText: 'ابدأ بعرض الانطلاق أو اختر ماركتك المفضلة.', shopNow: 'تسوّق الآن',
-    remove: 'حذف', decrease: 'إنقاص', increase: 'زيادة',
-    subtotal: 'المنتجات', delivery: 'التوصيل', free: 'مجاني', vatIncluded: 'منها ضريبة القيمة المضافة 15%',
-    addMoreForFree: 'أضف {n} كرتون للتوصيل المجاني', checkout: 'إتمام الطلب',
-    whereTo: 'إلى أين نوصل؟', myHome: 'بيتي', aMosque: 'مسجد (سقيا)',
-    district: 'الحي', building: 'رقم المبنى / الفيلا', floor: 'الدور', elevator: 'يوجد مصعد في المبنى',
-    mosqueName: 'اسم المسجد', mosqueHint: 'يجب أن يكون المسجد داخل حي مغطّى. نرسل لك صورة عند التسليم.',
-    phone: 'رقم الجوال', phoneHint: '05xxxxxxxx',
-    slot: 'موعد التوصيل', today: 'اليوم', tomorrow: 'غدًا', dayAfter: 'بعد غد',
-    payment: 'طريقة الدفع', mada: 'مدى', applePay: 'Apple Pay', card: 'فيزا / ماستركارد',
-    placeOrder: 'تأكيد الطلب', notCovered: 'لم نصل إلى هذا الحي بعد', notCoveredText: 'نفتح فيه {when}. سجّل رقمك وسنبلغك.',
-    joinWaitlist: 'سجّلني', waitlisted: 'تم التسجيل، سنبلغك عند الافتتاح.',
-    fixErrors: 'أكمل الحقول المطلوبة', required: 'مطلوب', phoneInvalid: 'أدخل رقم جوال سعودي يبدأ بـ 05 ومن 10 أرقام',
-    orderPlaced: 'تم استلام طلبك', orderNo: 'رقم الطلب', eta: 'موعد التوصيل', recipient: 'المستلم',
-    backHome: 'العودة للرئيسية', viewOrders: 'طلباتي',
-    noOrders: 'لا توجد طلبات بعد', reorder: 'اطلب مرة أخرى',
-    opsTitle: 'لوحة التشغيل (للفريق)', opsOrders: 'الطلبات', opsCartons: 'الكراتين', opsRevenue: 'المبيعات', opsAov: 'متوسط الطلب',
-    opsEmpty: 'لا توجد طلبات. جرّب الطلب من المتجر لتظهر هنا.', status: 'الحالة',
-    stNew: 'جديد', stOut: 'خرج للتوصيل', stDone: 'تم التسليم', resetDemo: 'مسح بيانات التجربة', resetConfirm: 'سيتم حذف السلة والطلبات من هذا المتصفح. متابعة؟',
-    byDistrict: 'حسب الحي', bySlot: 'حسب الموعد',
-    priceBasis: 'أساس السعر', back: 'رجوع', giftMosque: 'أهدِ هذا الطلب لمسجد', giftMosqueText: 'اختر "مسجد" في صفحة إتمام الطلب',
-    notFound: 'الصفحة غير موجودة', home2: 'الرئيسية', closeSheet: 'إغلاق', openNow: 'متاح الآن', comingSoon: 'قريبًا'
-  },
-  en: {
-    dir: 'ltr', lang: 'en', switchTo: 'العربية',
-    demoNote: 'Demo: prices are indicative and no real payment is taken.',
-    deliverTo: 'Deliver to', change: 'Change', chooseDistrict: 'Choose your district',
-    search: 'Search a brand or size', searchLabel: 'Search the store',
-    home: 'Home', categories: 'Categories', cart: 'Cart', account: 'My orders', ops: 'Operations',
-    bestSellers: 'Best sellers', seeAll: 'See all', allProducts: 'All products',
-    add: 'Add', added: 'Added to cart', addToCart: 'Add to cart', inclVat: 'incl. VAT',
-    heroLaunchBadge: 'Launch offer', heroLaunchTitle: '20 cartons + 5 free', heroLaunchText: 'Mana 330 ml · 25 cartons for the price of 20', heroLaunchCta: 'Get the offer',
-    heroMosqueBadge: 'Siqaya', heroMosqueTitle: 'Water your local mosque', heroMosqueText: '10 cartons of 200 ml delivered to the mosque you choose, with a photo on delivery.', heroMosqueCta: 'Choose a mosque',
-    heroSubBadge: 'Monthly · save 5%', heroSubTitle: 'Your home water, every month', heroSubText: 'Pause or change it any time.', heroSubCta: 'Subscribe',
-    trustSameDay: 'Same-day if ordered by 2 pm', trustFloors: 'To your door, any floor', trustPay: 'mada · Apple Pay · Visa',
-    coverageNow: 'Now delivering in Jeddah:', coverageSoon: 'Makkah coming soon',
-    chooseQty: 'Choose quantity', oneCarton: 'One carton', fiveCartons: '5 cartons', tenPlusOne: '10 cartons + 1 free',
-    noteFee: 'SAR 10 delivery', noteFree: 'Free delivery', noteBest: 'Best value for families',
-    buyOnce: 'Buy once', subscribe: 'Monthly −5%',
-    deliveryToday: 'Arrives today if you order by 2 pm; otherwise tomorrow at the time you pick.',
-    deliveryFreeRule: 'Free delivery from 5 cartons; SAR 10 below that.',
-    deliveryFloors: 'We carry the cartons to your door, any floor.',
-    total: 'Total', cartons: 'cartons', perMonth: '/ month', monthly: 'Renews monthly',
-    emptyCart: 'Your cart is empty', emptyCartText: 'Start with the launch offer or pick your favourite brand.', shopNow: 'Shop now',
-    remove: 'Remove', decrease: 'Decrease', increase: 'Increase',
-    subtotal: 'Products', delivery: 'Delivery', free: 'Free', vatIncluded: 'Includes 15% VAT',
-    addMoreForFree: 'Add {n} more cartons for free delivery', checkout: 'Checkout',
-    whereTo: 'Where should we deliver?', myHome: 'My home', aMosque: 'A mosque (Siqaya)',
-    district: 'District', building: 'Building / villa number', floor: 'Floor', elevator: 'The building has a lift',
-    mosqueName: 'Mosque name', mosqueHint: 'The mosque must be in a covered district. We send you a photo on delivery.',
-    phone: 'Mobile number', phoneHint: '05xxxxxxxx',
-    slot: 'Delivery time', today: 'Today', tomorrow: 'Tomorrow', dayAfter: 'Day after',
-    payment: 'Payment method', mada: 'mada', applePay: 'Apple Pay', card: 'Visa / Mastercard',
-    placeOrder: 'Place order', notCovered: 'We are not in this district yet', notCoveredText: 'We open here in {when}. Leave your number and we will tell you.',
-    joinWaitlist: 'Notify me', waitlisted: 'You are on the list. We will tell you when we open.',
-    fixErrors: 'Complete the required fields', required: 'Required', phoneInvalid: 'Enter a Saudi mobile number: 10 digits starting with 05',
-    orderPlaced: 'Order received', orderNo: 'Order number', eta: 'Delivery time', recipient: 'Recipient',
-    backHome: 'Back to home', viewOrders: 'My orders',
-    noOrders: 'No orders yet', reorder: 'Order again',
-    opsTitle: 'Operations board (team)', opsOrders: 'Orders', opsCartons: 'Cartons', opsRevenue: 'Sales', opsAov: 'Average order',
-    opsEmpty: 'No orders yet. Place one in the store and it shows up here.', status: 'Status',
-    stNew: 'New', stOut: 'Out for delivery', stDone: 'Delivered', resetDemo: 'Clear demo data', resetConfirm: 'This deletes the cart and orders saved in this browser. Continue?',
-    byDistrict: 'By district', bySlot: 'By time slot',
-    priceBasis: 'Price basis', back: 'Back', giftMosque: 'Give this order to a mosque', giftMosqueText: 'Choose "A mosque" at checkout',
-    notFound: 'Page not found', home2: 'Home', closeSheet: 'Close', openNow: 'Open now', comingSoon: 'Coming soon'
   }
 };
